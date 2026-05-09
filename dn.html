@@ -1,0 +1,1673 @@
+    <title>对战总部 （概念展示站） vshq.cn- 对战・PK・测评・对比平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(255, 87, 34, 0.3);
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.5);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: #ff5722;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ff5722;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            color: white !important;
+            padding: 12px 30px !important;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.5);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* 首屏区域 */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 87, 34, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 152, 0, 0.12) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 87, 34, 0.2);
+            border: 1px solid rgba(255, 87, 34, 0.4);
+            padding: 10px 24px;
+            border-radius: 50px;
+            color: #ff5722;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 35px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #ff5722;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+            letter-spacing: -2px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 50px;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .hero-subtitle span {
+            color: #ff5722;
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 87, 34, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 87, 34, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 100px;
+            animation: fadeInUp 0.8s ease 0.8s backwards;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .hero-stat-label {
+            font-size: 15px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* 通用区块 */
+        section {
+            padding: 120px 80px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            color: white;
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 52px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* 核心功能 */
+        .features {
+            background: #f8f9fa;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(255, 87, 34, 0.15);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(255, 87, 34, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .feature-tag {
+            background: #fff3e0;
+            color: #ff5722;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* PK对战展示 */
+        .pk-showcase {
+            background: white;
+        }
+
+        .pk-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pk-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .pk-main.reverse {
+            direction: rtl;
+        }
+
+        .pk-main.reverse .pk-content {
+            direction: ltr;
+        }
+
+        .pk-image {
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            border-radius: 30px;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 100px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(255, 87, 34, 0.25);
+        }
+
+        .pk-image::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 30s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .pk-content h3 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .pk-content p {
+            font-size: 17px;
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .pk-features {
+            list-style: none;
+        }
+
+        .pk-features li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            font-size: 16px;
+            color: #444;
+        }
+
+        .pk-features li::before {
+            content: '⚡';
+            font-size: 20px;
+        }
+
+        .pk-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pk-stat {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .pk-stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .pk-stat-label {
+            font-size: 15px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* 对比测评 */
+        .compare {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+
+        .compare .section-title {
+            color: white;
+        }
+
+        .compare .section-desc {
+            color: rgba(255,255,255,0.75);
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .compare-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 45px 40px;
+            border-radius: 24px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .compare-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255, 87, 34, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .compare-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+        }
+
+        .compare-card h3 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .compare-card p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .compare-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .compare-benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .compare-benefit::before {
+            content: '✓';
+            color: #ff5722;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* 行业应用 */
+        .industries {
+            background: #f8f9fa;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .industry-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .industry-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .industry-image {
+            height: 220px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 80px;
+        }
+
+        .industry-content {
+            padding: 35px;
+        }
+
+        .industry-tag {
+            display: inline-block;
+            background: rgba(255, 87, 34, 0.1);
+            color: #ff5722;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .industry-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+
+        .industry-content p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .industry-result {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ff5722;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* 联系我们 */
+        .contact {
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h3 {
+            font-size: 38px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 35px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            background: #fff3e0;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .contact-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .contact-content p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 55px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1a1a2e;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff5722;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 87, 34, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 87, 34, 0.4);
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 100px 80px 50px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 70px;
+            margin-bottom: 70px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 25px;
+        }
+
+        .footer-brand .logo-text {
+            color: white;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .footer-social a:hover {
+            background: #ff5722;
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 14px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            display: inline-block;
+        }
+
+        .footer-column ul li a:hover {
+            color: #ff5722;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+
+        /* 动画关键帧 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .navbar {
+                padding: 20px 40px;
+            }
+
+            section {
+                padding: 100px 40px;
+            }
+
+            .hero-title {
+                font-size: 56px;
+            }
+
+            .features-grid,
+            .compare-grid,
+            .industries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .pk-main {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .pk-main.reverse {
+                direction: ltr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pk-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: </style>
+                padding: 15px 20px;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .features-grid,
+            .compare-grid,
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .contact-form {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">VS</div>
+            <span class="logo-text">对战<span>总部</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">域名释义</a></li>
+            <li><a href="#home" class="active">首页</a></li>
+            <li><a href="#features">核心功能</a></li>
+            <li><a href="#pk">PK 对战</a></li>
+            <li><a href="#compare">对比测评</a></li>
+            <li><a href="#industries">行业应用</a></li>
+            <li><a href="#contact" class="nav-cta">立即对战</a></li>
+        </ul>
+    </nav>
+
+    <!-- 首屏区域 -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🔥 专业对战 PK 平台</span>
+            </div>
+            <h1 class="hero-title">
+                对战总部 <span>VSHQ</span>
+            </h1>
+            <p class="hero-subtitle">
+                专业的 <span>对战・PK・测评・对比</span> 平台<br>
+                让每一次对比都有据可依，让每一次选择都更加明智
+            </p>
+            <div class="hero-buttons">
+                <a href="#pk" class="btn btn-primary">
+                    <span>开始对战 PK</span>
+                    <span>⚡</span>
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <span>了解平台功能</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">50W+</div>
+                    <div class="hero-stat-label">累计对战次数</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">10W+</div>
+                    <div class="hero-stat-label">注册用户</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">1000+</div>
+                    <div class="hero-stat-label">测评品类</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心功能 -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <span class="section-tag">平台功能</span>
+            <h2 class="section-title">四大核心功能</h2>
+            <p class="section-desc">对战总部提供全方位的对战 PK 和测评对比服务，满足您的各种对比需求</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚔️</div>
+                <h3>实时对战 PK</h3>
+                <p>支持产品、服务、品牌等多维度实时对战，一键发起 PK 挑战，快速获得对比结果。</p>
+                <div class="feature-tags">
+                    <span class="feature-tag">实时对战</span>
+                    <span class="feature-tag">多维度对比</span>
+                    <span class="feature-tag">结果可视化</span>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>专业测评报告</h3>
+                <p>由专业测评团队出具权威测评报告，数据真实可靠，为决策提供有力支撑。</p>
+                <div class="feature-tags">
+                    <span class="feature-tag">权威测评</span>
+                    <span class="feature-tag">数据真实</span>
+                    <span class="feature-tag">报告可下载</span>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>智能对比分析</h3>
+                <p>基于大数据和 AI 技术，智能分析对比对象的优势劣势，生成详细的对比分析报告。</p>
+                <div class="feature-tags">
+                    <span class="feature-tag">AI 分析</span>
+                    <span class="feature-tag">智能推荐</span>
+                    <span class="feature-tag">趋势预测</span>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>排行榜系统</h3>
+                <p>建立各品类排行榜，实时更新排名，让用户快速了解行业头部产品和品牌。</p>
+                <div class="feature-tags">
+                    <span class="feature-tag">实时更新</span>
+                    <span class="feature-tag">多维度排行</span>
+                    <span class="feature-tag">历史追溯</span>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>用户社区互动</h3>
+                <p>建立活跃的用户社区，用户可以分享使用体验、参与讨论、投票评选，形成良性互动。</p>
+                <div class="feature-tags">
+                    <span class="feature-tag">社区互动</span>
+                    <span class="feature-tag">经验分享</span>
+                    <span class="feature-tag">投票评选</span>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>多端同步使用</h3>
+                <p>支持 PC、手机、平板等多端使用，数据实时同步，随时随地进行对战 PK 和对比。</p>
+                <div class="feature-tags">
+                    <span class="feature-tag">多端同步</span>
+                    <span class="feature-tag">云端存储</span>
+                    <span class="feature-tag">离线可用</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PK 对战展示 -->
+    <section class="pk-showcase" id="pk">
+        <div class="section-header">
+            <span class="section-tag">对战模式</span>
+            <h2 class="section-title">多种 PK 对战模式</h2>
+            <p class="section-desc">满足不同场景的对战需求，让对比更加精准高效</p>
+        </div>
+        <div class="pk-container">
+            <div class="pk-main">
+                <div class="pk-image">⚔️</div>
+                <div class="pk-content">
+                    <h3>一对一单挑模式</h3>
+                    <p>选择两个对比对象进行一对一 PK，系统自动从多个维度进行对比分析，生成详细的对战报告。</p>
+                    <ul class="pk-features">
+                        <li>支持产品、服务、品牌等多类型对比</li>
+                        <li>自动匹配对比维度，无需手动设置</li>
+                        <li>生成可视化对比图表，一目了然</li>
+                        <li>支持自定义对比权重，个性化分析</li>
+                        <li>可保存对战记录，随时回顾查看</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pk-main reverse">
+                <div class="pk-image">🎯</div>
+                <div class="pk-content">
+                    <h3>多对多团战模式</h3>
+                    <p>支持多个对象同时进行对比 PK，适用于大规模产品选型、品牌评估等场景，一次搞定所有对比。</p>
+                    <ul class="pk-features">
+                        <li>支持最多 10 个对象同时对比</li>
+                        <li>自动生成综合评分和排名</li>
+                        <li>支持分组对比，灵活配置</li>
+                        <li>可导出对比报告，方便分享</li>
+                        <li>支持团队协作，多人共同编辑</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pk-stats">
+                <div class="pk-stat">
+                    <div class="pk-stat-value">50W+</div>
+                    <div class="pk-stat-label">累计对战次数</div>
+                </div>
+                <div class="pk-stat">
+                    <div class="pk-stat-value">1000+</div>
+                    <div class="pk-stat-label">对比维度</div>
+                </div>
+                <div class="pk-stat">
+                    <div class="pk-stat-value">98%</div>
+                    <div class="pk-stat-label">用户满意度</div>
+                </div>
+                <div class="pk-stat">
+                    <div class="pk-stat-value">24h</div>
+                    <div class="pk-stat-label">报告生成时间</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 对比测评 -->
+    <section class="compare" id="compare">
+        <div class="section-header">
+            <span class="section-tag">测评体系</span>
+            <h2 class="section-title">专业测评对比体系</h2>
+            <p class="section-desc">建立科学的测评标准，确保对比结果的客观性和权威性</p>
+        </div>
+        <div class="compare-grid">
+            <div class="compare-card">
+                <div class="compare-icon">📱</div>
+                <h3>数码产品测评</h3>
+                <p>手机、电脑、平板、智能设备等数码产品的专业测评，涵盖性能、体验、性价比等多个维度。</p>
+                <div class="compare-benefits">
+                    <div class="compare-benefit">性能跑分测试</div>
+                    <div class="compare-benefit">续航能力对比</div>
+                    <div class="compare-benefit">屏幕显示评测</div>
+                    <div class="compare-benefit">拍照效果对比</div>
+                </div>
+            </div>
+            <div class="compare-card">
+                <div class="compare-icon">🚗</div>
+                <h3>汽车对比评测</h3>
+                <p>新能源汽车、燃油车、SUV、轿车等各类汽车的专业对比，帮助消费者做出明智购车决策。</p>
+                <div class="compare-benefits">
+                    <div class="compare-benefit">动力性能测试</div>
+                    <div class="compare-benefit">空间舒适性对比</div>
+                    <div class="compare-benefit">智能配置评测</div>
+                    <div class="compare-benefit">油耗/电耗对比</div>
+                </div>
+            </div>
+            <div class="compare-card">
+                <div class="compare-icon">💄</div>
+                <h3>美妆护肤测评</h3>
+                <p>化妆品、护肤品、香水等美妆产品的真实测评，成分分析、效果对比、性价比评估。</p>
+                <div class="compare-benefits">
+                    <div class="compare-benefit">成分安全分析</div>
+                    <div class="compare-benefit">使用效果对比</div>
+                    <div class="compare-benefit">肤感体验评测</div>
+                    <div class="compare-benefit">性价比排名</div>
+                </div>
+            </div>
+            <div class="compare-card">
+                <div class="compare-icon">🍳</div>
+                <h3>家电厨具对比</h3>
+                <p>冰箱、洗衣机、空调、厨房电器等家电产品的专业对比，从功能、性能、能耗等多角度分析。</p>
+                <div class="compare-benefits">
+                    <div class="compare-benefit">功能配置对比</div>
+                    <div class="compare-benefit">能耗效率评测</div>
+                    <div class="compare-benefit">噪音水平测试</div>
+                    <div class="compare-benefit">使用寿命评估</div>
+                </div>
+            </div>
+            <div class="compare-card">
+                <div class="compare-icon">🎮</div>
+                <h3>游戏娱乐测评</h3>
+                <p>游戏、影视、音乐等娱乐内容的测评对比，帮助用户找到最适合自己的娱乐产品。</p>
+                <div class="compare-benefits">
+                    <div class="compare-benefit">游戏性能测试</div>
+                    <div class="compare-benefit">画质音效对比</div>
+                    <div class="compare-benefit">内容丰富度评测</div>
+                    <div class="compare-benefit">用户体验评分</div>
+                </div>
+            </div>
+            <div class="compare-card">
+                <div class="compare-icon">🏠</div>
+                <h3>家居建材对比</h3>
+                <p>家具、装修材料、智能家居等家居产品的对比测评，为装修和家居选购提供参考。</p>
+                <div class="compare-benefits">
+                    <div class="compare-benefit">材质质量对比</div>
+                    <div class="compare-benefit">环保性能评测</div>
+                    <div class="compare-benefit">设计风格分析</div>
+                    <div class="compare-benefit">价格性价比排名</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行业应用 -->
+    <section class="industries" id="industries">
+        <div class="section-header">
+            <span class="section-tag">行业应用</span>
+            <h2 class="section-title">多行业应用场景</h2>
+            <p class="section-desc">对战总部已广泛应用于多个行业领域，为不同场景提供定制化对比解决方案</p>
+        </div>
+        <div class="industries-grid">
+            <div class="industry-card">
+                <div class="industry-image">🛒</div>
+                <div class="industry-content">
+                    <span class="industry-tag">电商零售</span>
+                    <h3>电商产品对比</h3>
+                    <p>为电商平台提供产品对比功能，帮助消费者快速找到心仪商品，提升购买转化率。</p>
+                    <div class="industry-result">
+                        <span>✓</span>
+                        <span>转化率提升 35%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="industry-card">
+                <div class="industry-image">📰</div>
+                <div class="industry-content">
+                    <span class="industry-tag">媒体内容</span>
+                    <h3>测评内容平台</h3>
+                    <p>为媒体和内容平台提供测评对比工具，生成专业的测评内容，吸引用户阅读和分享。</p>
+                    <div class="industry-result">
+                        <span>✓</span>
+                        <span>阅读量提升 60%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="industry-card">
+                <div class="industry-image">🏢</div>
+                <div class="industry-content">
+                    <span class="industry-tag">企业采购</span>
+                    <h3>企业采购选型</h3>
+                    <p>为企业提供产品选型对比服务，帮助采购部门快速筛选优质供应商和产品。</p>
+                    <div class="industry-result">
+                        <span>✓</span>
+                        <span>采购效率提升 50%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="industry-card">
+                <div class="industry-image">🎓</div>
+                <div class="industry-content">
+                    <span class="industry-tag">教育培训</span>
+                    <h3>教育产品对比</h3>
+                    <p>为教育机构和家长提供教育产品对比服务，帮助选择最适合的学习工具和课程。</p>
+                    <div class="industry-result">
+                        <span>✓</span>
+                        <span>用户满意度 92%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="industry-card">
+                <div class="industry-image">🏥</div>
+                <div class="industry-content">
+                    <span class="industry-tag">医疗健康</span>
+                    <h3>医疗器械对比</h3>
+                    <p>为医疗机构和患者提供医疗器械对比服务，帮助选择最适合的医疗设备和药品。</p>
+                    <div class="industry-result">
+                        <span>✓</span>
+                        <span>决策效率提升 45%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="industry-card">
+                <div class="industry-image">💼</div>
+                <div class="industry-content">
+                    <span class="industry-tag">金融服务</span>
+                    <h3>金融产品对比</h3>
+                    <p>为金融机构和用户提供金融产品对比服务，帮助选择最适合的理财和保险产品。</p>
+                    <div class="industry-result">
+                        <span>✓</span>
+                        <span>用户转化率 28%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <span class="section-tag">商务合作</span>
+            <h2 class="section-title">联系我们</h2>
+            <p class="section-desc">无论您是产品入驻、商务合作还是技术咨询，我们都期待与您的交流</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>联系方式</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-content">
+                        <h4>公司地址</h4>
+                        <p>中国·深圳市南山区科技园<br/>科兴科学园 B 栋 15 层</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-content">
+                        <h4>联系电话</h4>
+                        <p>总机：0755-8888-8888<br/>商务热线：400-999-8888</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-content">
+                        <h4>电子邮箱</h4>
+                        <p>商务合作：business@vshq.cn<br/>技术支持：support@vshq.cn</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-content">
+                        <h4>工作时间</h4>
+                        <p>周一至周五 9:00-18:00<br/>节假日除外</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>您的姓名 *</label>
+                            <input type="text" name="name" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话 *</label>
+                            <input type="tel" name="phone" placeholder="请输入您的联系电话" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>电子邮箱</label>
+                            <input type="email" name="email" placeholder="请输入您的邮箱地址">
+                        </div>
+                        <div class="form-group">
+                            <label>公司/机构名称</label>
+                            <input type="text" name="company" placeholder="请输入您的公司或机构名称">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>咨询类型</label>
+                        <select name="type">
+                            <option value="product">产品入驻</option>
+                            <option value="cooperation">商务合作</option>
+                            <option value="technical">技术咨询</option>
+                            <option value="other">其他咨询</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>需求描述 *</label>
+                        <textarea name="message" placeholder="请详细描述您的需求或问题" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">提交咨询</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">VS</div>
+                    <span class="logo-text">对战<span>总部</span></span>
+                </a>
+                <p>对战总部 VSHQ 是专业的对战 PK 和测评对比平台，致力于为用户提供客观、权威、全面的对比服务，让每一次选择都更加明智。</p>
+                <div class="footer-social">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">🐦</a>
+                    <a href="#" title="抖音">🎵</a>
+                    <a href="#" title="知乎">📚</a>
+                    <a href="#" title="B 站">📺</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>平台功能</h4>
+                <ul>
+                    <li><a href="#">实时对战 PK</a></li>
+                    <li><a href="#">专业测评报告</a></li>
+                    <li><a href="#">智能对比分析</a></li>
+                    <li><a href="#">排行榜系统</a></li>
+                    <li><a href="#">用户社区</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>测评品类</h4>
+                <ul>
+                    <li><a href="#">数码产品</a></li>
+                    <li><a href="#">汽车评测</a></li>
+                    <li><a href="#">美妆护肤</a></li>
+                    <li><a href="#">家电厨具</a></li>
+                    <li><a href="#">游戏娱乐</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司简介</a></li>
+                    <li><a href="#">新闻动态</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">联系方式</a></li>
+                    <li><a href="#">合作伙伴</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 对战总部 VSHQ. All Rights Reserved. 粤 ICP 备 XXXXXXXX 号 | 粤公网安备 XXXXXXXX 号</p>
+        <p style="margin-top: 1.15rem; font-size: 0.91rem;">本页面仅用于域名概念展示站，不构成任何商业承诺。欢迎各界朋友洽谈合作</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(0, 0, 0, 0.98)';
+                navbar.style.boxShadow = '0 2px 25px rgba(255, 87, 34, 0.4)';
+            } else {
+                navbar.style.background = 'rgba(0, 0, 0, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(255, 87, 34, 0.3)';
+            }
+        });
+
+        // 导航链接激活状态
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 表单提交
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 收集表单数据
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // 模拟提交（实际项目中需要对接后端 API）
+            console.log('表单数据:', data);
+            
+            // 显示成功消息
+            alert('感谢您的咨询！我们将在 1-2 个工作日内与您联系。');
+            
+            // 重置表单
+            this.reset();
+        });
+
+        // 滚动动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 为所有卡片添加动画效果
+        document.querySelectorAll('.feature-card, .compare-card, .industry-card, .contact-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // 统计数字动画
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // 当统计区域可见时触发动画
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.hero-stat-value, .pk-stat-value');
+                    statNumbers.forEach(num => {
+                        const text = num.textContent;
+                        if (text.includes('+')) {
+                            const numValue = parseInt(text.replace(/[^0-9]/g, ''));
+                            animateValue(num, 0, numValue, 2000);
+                        } else if (text.includes('%')) {
+                            const percentValue = parseFloat(text);
+                            let current = 0;
+                            const increment = percentValue / 50;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= percentValue) {
+                                    current = percentValue;
+                                    clearInterval(timer);
+                                }
+                                num.textContent = current.toFixed(0) + '%';
+                            }, 30);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.hero-stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body><body oncontextmenu="return false" onselectstart="return false" ondragstart="return false" onbeforecopy="return false" oncopy=document.selection.empty() onselect=document.selection.empty()>
+</html>
